@@ -1,0 +1,276 @@
+:root{
+  --teal:#0b8b81;
+  --teal-dark:#06675f;
+  --bg:#ffffff;
+  --muted:#7a7a7a;
+  --card-border:#111;
+  --radius:8px;
+  --pad:18px;
+  --max:1100px;
+}
+
+
+*{box-sizing:border-box}
+
+html,body{
+  height:100%;
+  margin:0;
+  background: #f7fffd ;
+  font-family:'Poppins',sans-serif;
+  color:#111
+}
+.wrap{
+  max-width:var(--max);
+  margin:28px auto;
+  padding:0 20px;
+  display:flex;
+  flex-direction:column;
+  gap:20px
+}
+
+.header-card{
+  background:var(--teal);
+  color:#fff;
+  border-radius:12px;
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  width:100%;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+.saldo-titulo{
+  font-weight:600;
+  opacity:0.95
+}
+.valor{
+  font-size:28px;
+  font-weight:700
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px
+}
+.grid-2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px
+}
+
+.card-receita,
+.card-despesa,
+.card-pizza,
+.card-dica,
+.card-historico{
+  background:#fff;
+  border:2px solid var(--card-border);
+  border-radius:8px;
+  padding:18px;
+  min-height:160px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.card-receita h3,
+.card-despesa h3,
+.card-pizza h3,
+.card-dica h3,
+.card-historico h3{
+  margin:0;
+  font-weight:600
+}
+
+.input-receita input,
+.field input,
+.field select{
+  width:100%;
+  padding:10px;
+  border:2px solid #111;
+  border-radius:4px;
+  font-size:14px;
+  background:transparent;
+}
+
+.btn-green, .btn-red{
+  padding:12px 16px;
+  border-radius:6px;
+  border:0;
+  color:var(--card-border);
+  font-weight:600;
+  cursor:pointer;
+  width:100%;
+}
+.btn-green
+{background:#00cfa5
+}
+.btn-red{
+  background:#e33a3a
+}
+
+.historico-rec{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:13px;
+  color:#333
+}
+.historico-rec ul{
+  margin:0;
+  padding-left:18px
+}
+
+.card-historico {
+  width: 100%;
+  max-width: var(--max);
+  border: 2px solid var(--card-border);
+  padding: 12px;
+  background-color: #f9f9f9;
+  margin: 0 auto;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+}
+
+.card-dica p{
+  margin:0;
+  font-size:14px;
+  color:#222
+}
+
+
+.card-historico{
+  grid-column:1 / -1;
+  min-height:220px
+}
+.card-historico .transacoes {
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.filttro{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:12px;
+}
+.filttro-groupo{display:flex;align-items:center;gap:8px}
+.filter-btn{
+  padding:8px 10px;
+  border-radius:6px;
+  border:1px solid rgba(0,0,0,0.06);
+  background:transparent;
+  cursor:pointer;
+  font-weight:600;
+}
+.filter-btn.active{background:var(--teal);color:#fff;border-color:rgba(0,0,0,0.06)}
+#filter-categoria{padding:8px;border-radius:6px;border:1px solid rgba(0,0,0,0.08)}
+.transaçoes, .transacoes, #transações {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.tx{
+  padding:10px;
+  border-radius:6px;
+  background:transparent;
+  border-bottom:1px dashed rgba(0,0,0,0.06)
+}
+.tx-amount{
+  font-weight:600
+}
+.tx-desc,.tx-date{
+  font-size:13px;
+  color:#333
+}
+
+.field{
+  display:block
+}
+.label{
+  display:block;
+  margin-bottom:6px;
+  color:var(--muted);
+  font-size:13px
+}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .pie-placeholder{width:140px;height:140px}
+  .valor{font-size:22px}
+}
+
+/* Mobile-first refinements */
+@media (max-width:600px){
+  .wrap{margin:16px auto;padding:0 12px}
+
+  .header-card{
+    padding:16px;
+    border-radius:10px;
+    gap:4px;
+  }
+
+  .saldo-titulo{font-size:13px}
+  .valor{font-size:20px}
+
+  .grid, .grid-2{grid-template-columns:1fr}
+
+  .card-receita,
+  .card-despesa,
+  .card-pizza,
+  .card-dica,
+  .card-historico{
+    padding:12px;
+    min-height:auto;
+    gap:10px;
+  }
+
+  .card-pizza{order:-1}
+
+  .input-receita input,
+  .field input,
+  .field select{
+    padding:10px;
+    font-size:15px;
+  }
+
+  .btn-green, .btn-red{padding:12px 14px;font-size:15px}
+
+  .card-historico .transacoes{max-height:260px}
+
+  .pie-placeholder{width:220px;height:220px;margin:0 auto}
+}
+
+@media (max-width:420px){
+  .wrap{margin:12px auto;padding:0 10px}
+
+  .header-card{padding:12px}
+  .valor{font-size:18px}
+
+  .card-receita, .card-despesa, .card-pizza, .card-dica {
+    padding:10px;
+  }
+
+  .pie-placeholder{width:180px;height:180px}
+
+  .card-historico .transacoes{max-height:220px}
+
+  .tx{padding:8px}
+  .label{font-size:12px}
+  .input-receita input, .field input, .field select{font-size:14px}
+}
+
+.site-footer{
+  background: #06675f;
+  color:#fff;
+  padding:14px 0
+}
+
+.footer-inner{
+  display:flex;
+  justify-content:center;
+  align-items:center
+}
